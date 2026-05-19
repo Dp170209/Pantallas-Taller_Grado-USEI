@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI-EST-03: Historial Académico y Financiamiento</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden border border-gray-200">
+        
+        <div class="bg-blue-900 p-6 text-white text-center">
+            <h1 class="text-xl font-bold">Sección 2: Historial Académico</h1>
+            <p class="text-blue-200 text-xs mt-1">Encuesta a Tiempo de Graduación</p>
+            
+            <div class="w-full bg-blue-950 rounded-full h-2 mt-4 overflow-hidden">
+                <div class="bg-amber-500 h-2 rounded-full" style="width: 50%"></div>
+            </div>
+            <div class="flex justify-between text-[10px] text-blue-200 mt-1 px-1">
+                <span>1. Generales</span>
+                <span class="font-semibold text-amber-400">2. Académico</span>
+                <span>3. Competencias</span>
+                <span>4. Laboral</span>
+            </div>
+        </div>
+
+        <div class="p-6">
+            <form class="space-y-4">
+                
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Modalidad de titulación elegida *</label>
+                    <select class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-gray-50 focus:ring-2 focus:ring-blue-900 focus:border-blue-900 outline-none transition-all">
+                        <option value="">Seleccione una opción...</option>
+                        <option value="tesis">Tesis de Grado</option>
+                        <option value="proyecto">Proyecto de Grado</option>
+                        <option value="dirigido">Trabajo Dirigido</option>
+                        <option value="examen">Examen de Grado</option>
+                        <option value="excelencia">Graduación por Excelencia</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">¿Cambió usted de carrera durante sus estudios? *</label>
+                    <div class="flex gap-4 mt-1">
+                        <label class="flex items-center text-sm text-gray-600">
+                            <input type="radio" name="cambio_carrera" value="si" checked class="h-4 w-4 text-blue-900 border-gray-300 focus:ring-blue-900">
+                            <span class="ml-2">Sí</span>
+                        </label>
+                        <label class="flex items-center text-sm text-gray-600">
+                            <input type="radio" name="cambio_carrera" value="no" class="h-4 w-4 text-blue-900 border-gray-300 focus:ring-blue-900">
+                            <span class="ml-2">No</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="p-3 bg-gray-50 rounded-lg border border-dashed border-gray-300 space-y-2">
+                    <p class="text-xs font-semibold text-blue-900 flex items-center gap-1">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Pregunta condicional activa:
+                    </p>
+                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Indique el motivo principal del cambio *</label>
+                    <textarea rows="2" placeholder="Ej. Falta de afinidad con las asignaturas iniciales o expectativas laborales..." class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-900 focus:border-blue-900 outline-none transition-all"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Principal fuente de financiamiento de sus estudios *</label>
+                    <select class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-gray-50 focus:ring-2 focus:ring-blue-900 focus:border-blue-900 outline-none transition-all">
+                        <option value="">Seleccione la fuente...</option>
+                        <option value="padres">Apoyo económico de los Padres / Familia</option>
+                        <option value="propio">Recursos Propios (Trabajo personal)</option>
+                        <option value="beca">Beca Universitaria (Socioeconómica / Rendimiento)</option>
+                        <option value="credito">Crédito Educativo Bancario</option>
+                    </select>
+                </div>
+
+                <div class="flex gap-2 pt-2">
+                    <button type="button" class="w-1/3 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-2.5 px-4 rounded-lg transition-colors duration-200 flex justify-center items-center gap-1 text-sm border border-gray-300">
+                        Atrás
+                    </button>
+                    <button type="button" class="w-2/3 bg-blue-900 hover:bg-blue-800 text-white font-bold py-2.5 px-4 rounded-lg shadow-md transition-colors duration-200 flex justify-center items-center gap-2 text-sm">
+                        Continuar
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="bg-gray-50 p-3 text-center border-t border-gray-100 text-[10px] text-gray-400">
+            Campos marcados con asterisco (*) son obligatorios.
+        </div>
+    </div>
+
+</body>
+</html>

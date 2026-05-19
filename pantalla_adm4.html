@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI-ADM-04: Panel Comparativo de Cobertura</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-100 h-screen flex overflow-hidden">
+
+    <div class="w-20 bg-blue-950 text-white flex flex-col items-center py-6 shadow-xl z-20">
+        <div class="mb-8 font-bold text-xl">U</div>
+        <div class="space-y-6 text-2xl text-blue-300">
+            <div class="hover:text-white cursor-pointer">📊</div>
+            <div class="text-white bg-blue-900 p-2 rounded-lg cursor-pointer">⚖️</div>
+            <div class="hover:text-white cursor-pointer">📁</div>
+            <div class="hover:text-white cursor-pointer">📥</div>
+        </div>
+    </div>
+
+    <div class="flex-1 flex flex-col h-full overflow-y-auto">
+        <header class="bg-white shadow-sm p-4 z-10 flex justify-between items-center">
+            <div>
+                <h1 class="text-xl font-bold text-gray-800">Panel Comparativo de Cobertura</h1>
+                <p class="text-sm text-gray-500">Kardex (Diplomas) vs. USEI (Certificados)</p>
+            </div>
+            <div class="flex gap-2">
+                <select class="border border-gray-300 rounded px-3 py-1.5 text-sm bg-white focus:outline-none focus:border-blue-900">
+                    <option>Gestión 2022</option>
+                    <option>Gestión 2021</option>
+                </select>
+                <button class="bg-gray-200 text-gray-700 px-3 py-1.5 rounded text-sm font-semibold hover:bg-gray-300 transition-colors">
+                    Filtrar Datos
+                </button>
+            </div>
+        </header>
+
+        <div class="p-8 max-w-6xl mx-auto w-full">
+            
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-blue-900 text-white text-xs uppercase text-center">
+                            <th class="px-6 py-4 font-bold text-left">Carrera</th>
+                            <th class="px-6 py-4 font-bold">Diplomas Académicos (Kardex)</th>
+                            <th class="px-6 py-4 font-bold">Certificados Emitidos (USEI)</th>
+                            <th class="px-6 py-4 font-bold">Diferencia (Brecha)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm text-gray-700">
+                        <tr class="border-b border-gray-100 hover:bg-gray-50 text-center">
+                            <td class="px-6 py-4 font-semibold text-left">Administración de Empresas</td>
+                            <td class="px-6 py-4">98</td>
+                            <td class="px-6 py-4">95</td>
+                            <td class="px-6 py-4 text-red-600 font-bold">-3</td>
+                        </tr>
+                        <tr class="border-b border-gray-100 hover:bg-gray-50 text-center">
+                            <td class="px-6 py-4 font-semibold text-left">Ingeniería en Sistemas</td>
+                            <td class="px-6 py-4">45</td>
+                            <td class="px-6 py-4">45</td>
+                            <td class="px-6 py-4 text-green-600 font-bold">0</td>
+                        </tr>
+                        <tr class="border-b border-gray-100 hover:bg-gray-50 text-center">
+                            <td class="px-6 py-4 font-semibold text-left">Ingeniería Industrial</td>
+                            <td class="px-6 py-4">120</td>
+                            <td class="px-6 py-4">110</td>
+                            <td class="px-6 py-4 text-red-600 font-bold">-10</td>
+                        </tr>
+                        <tr class="bg-gray-50 border-t-2 border-gray-200 text-center font-bold text-gray-900">
+                            <td class="px-6 py-4 text-left">TOTALES</td>
+                            <td class="px-6 py-4">263</td>
+                            <td class="px-6 py-4">250</td>
+                            <td class="px-6 py-4 text-red-600">-13</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-4 flex justify-end">
+                <button class="bg-blue-900 text-white px-4 py-2 rounded shadow flex items-center gap-2 hover:bg-blue-800 transition-colors text-sm font-semibold">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    Descargar Vista Actual
+                </button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

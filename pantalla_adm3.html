@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI-ADM-03: Gestor de Integración ETL</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-100 h-screen flex overflow-hidden">
+
+    <div class="w-20 bg-blue-950 text-white flex flex-col items-center py-6 shadow-xl z-20">
+        <div class="mb-8 font-bold text-xl">U</div>
+        <div class="space-y-6 text-2xl text-blue-300">
+            <div class="hover:text-white cursor-pointer">📊</div>
+            <div class="hover:text-white cursor-pointer">⚖️</div>
+            <div class="text-white bg-blue-900 p-2 rounded-lg cursor-pointer">📁</div>
+            <div class="hover:text-white cursor-pointer">📥</div>
+        </div>
+    </div>
+
+    <div class="flex-1 flex flex-col h-full overflow-y-auto">
+        <header class="bg-white shadow-sm p-4 z-10">
+            <h1 class="text-xl font-bold text-gray-800">Gestor de Integración (Importar Listas USEI)</h1>
+            <p class="text-sm text-gray-500">Carga de estudiantes habilitados y datos históricos.</p>
+        </header>
+
+        <div class="p-8 max-w-5xl mx-auto w-full">
+            
+            <div class="bg-white rounded-xl shadow-sm border-2 border-dashed border-blue-300 p-10 flex flex-col items-center justify-center mb-8 hover:bg-blue-50 transition-colors cursor-pointer">
+                <div class="w-16 h-16 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center text-3xl mb-4">
+                    📄
+                </div>
+                <h3 class="text-lg font-bold text-gray-800">Arrastre y suelte su archivo Excel aquí</h3>
+                <p class="text-sm text-gray-500 mt-2 text-center max-w-md">
+                    El sistema procesará automáticamente el archivo para limpiar duplicados y cargar a los estudiantes habilitados del semestre. Solo formato .xlsx o .csv.
+                </p>
+                <button class="mt-6 bg-blue-900 text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-800 transition-colors">
+                    Examinar Archivos
+                </button>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
+                    <h3 class="font-bold text-gray-800">Últimos archivos procesados</h3>
+                </div>
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-gray-50 text-gray-500 text-xs uppercase">
+                            <th class="px-6 py-3 font-semibold">Nombre del Archivo</th>
+                            <th class="px-6 py-3 font-semibold">Fecha de Carga</th>
+                            <th class="px-6 py-3 font-semibold">Registros</th>
+                            <th class="px-6 py-3 font-semibold">Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm text-gray-700">
+                        <tr class="border-t border-gray-100">
+                            <td class="px-6 py-4 flex items-center gap-2">
+                                <span class="text-green-600 text-lg">📊</span> Lista_Habilitados_1_2026.xlsx
+                            </td>
+                            <td class="px-6 py-4">15/02/2026 10:30</td>
+                            <td class="px-6 py-4 font-semibold text-gray-800">450</td>
+                            <td class="px-6 py-4"><span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs font-bold">Completado</span></td>
+                        </tr>
+                        <tr class="border-t border-gray-100">
+                            <td class="px-6 py-4 flex items-center gap-2">
+                                <span class="text-green-600 text-lg">📊</span> Historico_Graduados_2022.xlsx
+                            </td>
+                            <td class="px-6 py-4">10/02/2026 14:15</td>
+                            <td class="px-6 py-4 font-semibold text-gray-800">985</td>
+                            <td class="px-6 py-4"><span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs font-bold">Completado</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
